@@ -1,6 +1,67 @@
 window.FILES_DATA = {
   "conserv": {
-    "lectures": [],
+    "lectures": [
+      {
+        "title": "Cariology  061531",
+        "ext": "pptx",
+        "path": "files/conserv/lectures/Cariology _061531.pptx"
+      },
+      {
+        "title": "class1 cavity preparation",
+        "ext": "pdf",
+        "path": "files/conserv/lectures/class1 cavity preparation.pdf"
+      },
+      {
+        "title": "Class II amalgam Restoration",
+        "ext": "pdf",
+        "path": "files/conserv/lectures/Class II amalgam Restoration.pdf"
+      },
+      {
+        "title": "Introduction to Operative Dentistry111",
+        "ext": "ppt",
+        "path": "files/conserv/lectures/Introduction to Operative Dentistry111.ppt"
+      },
+      {
+        "title": "nomenclature 074130",
+        "ext": "pdf",
+        "path": "files/conserv/lectures/nomenclature_074130.pdf"
+      },
+      {
+        "title": "operative instrument",
+        "ext": "pptx",
+        "path": "files/conserv/lectures/operative instrument.pptx"
+      },
+      {
+        "title": "PRINCIPLES   OF  CAVITY  PREPARATIONS",
+        "ext": "ppt",
+        "path": "files/conserv/lectures/PRINCIPLES   OF  CAVITY  PREPARATIONS.ppt"
+      },
+      {
+        "title": "Principles of cavity preparation",
+        "ext": "pdf",
+        "path": "files/conserv/lectures/Principles of cavity preparation .pdf"
+      },
+      {
+        "title": "ملخص كونزريف 1",
+        "ext": "pdf",
+        "path": "files/conserv/lectures/ملخص كونزريف 1.pdf"
+      },
+      {
+        "title": "ملخص كونزريف 2",
+        "ext": "pdf",
+        "path": "files/conserv/lectures/ملخص كونزريف 2.pdf"
+      },
+      {
+        "title": "ملخص كونزريف 4",
+        "ext": "pdf",
+        "path": "files/conserv/lectures/ملخص كونزريف 4.pdf"
+      },
+      {
+        "title": "ملخص كونزريف",
+        "ext": "pdf",
+        "path": "files/conserv/lectures/ملخص كونزريف.pdf"
+      }
+    ],
     "exams": [
       {
         "title": "IMG-20261025-WA0013",
