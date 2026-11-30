@@ -1,23 +1,6 @@
 // أسئلة الاختبارات. answer = رقم الإجابة الصحيحة (يبدأ من 0)
 window.QUIZ_DATA = {
- "micro": [
-  {
-   "title": "نموذج تجريبي (احذفه وحط أسئلتك)",
-   "questions": [
-    {
-     "q": "Which of the following is a Gram-positive bacterium?",
-     "options": [
-      "Staphylococcus aureus",
-      "Escherichia coli",
-      "Pseudomonas aeruginosa",
-      "Salmonella typhi"
-     ],
-     "answer": 0,
-     "explanation": "Staphylococcus aureus بكتيريا موجبة الجرام على شكل عناقيد."
-    }
-   ]
-  }
- ],
+ "micro": [],
  "pharma": [
   {
    "title": "خاص بي 1 - صح / خطأ",
