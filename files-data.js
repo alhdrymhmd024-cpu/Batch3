@@ -673,7 +673,33 @@ window.FILES_DATA = {
     ]
   },
   "prostho": {
-    "lectures": [],
+    "lectures": [
+      {
+        "title": "RPD 1",
+        "ext": "pdf",
+        "path": "files/prostho/lectures/RPD 1.pdf"
+      },
+      {
+        "title": "RPD 2",
+        "ext": "pdf",
+        "path": "files/prostho/lectures/RPD 2.pdf"
+      },
+      {
+        "title": "RPD 3",
+        "ext": "pdf",
+        "path": "files/prostho/lectures/RPD 3.pdf"
+      },
+      {
+        "title": "RPD 4",
+        "ext": "pdf",
+        "path": "files/prostho/lectures/RPD 4.pdf"
+      },
+      {
+        "title": "RPD 5",
+        "ext": "pdf",
+        "path": "files/prostho/lectures/RPD 5.pdf"
+      }
+    ],
     "exams": []
   },
   "public_health": {
