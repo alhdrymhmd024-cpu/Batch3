@@ -11,7 +11,198 @@ window.FILES_DATA = {
         "path": "files/micro/lectures/2. Innate Immunity(1).pdf"
       }
     ],
-    "exams": []
+    "exams": [
+      {
+        "title": "CamScanner 01-23-2025 20.42-1",
+        "ext": "pdf",
+        "path": "files/micro/exams/CamScanner 01-23-2025 20.42-1.pdf"
+      },
+      {
+        "title": "CamScanner 01-23-2025 20.42",
+        "ext": "pdf",
+        "path": "files/micro/exams/CamScanner 01-23-2025 20.42.pdf"
+      },
+      {
+        "title": "IMG-20261030-WA0025",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0025.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0026",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0026.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0027",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0027.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0028",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0028.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0029",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0029.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0057",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0057.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0058",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0058.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0059",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0059.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0060",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0060.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0061",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0061.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0062",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0062.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0063",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0063.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0064",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0064.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0065(1)",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0065(1).jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0065",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0065.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0066",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0066.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0067",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0067.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0068",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0068.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0069",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0069.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0070",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0070.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0071",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0071.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0072",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0072.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0073",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0073.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0074",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0074.jpg"
+      },
+      {
+        "title": "IMG-20261030-WA0089",
+        "ext": "jpg",
+        "path": "files/micro/exams/IMG-20261030-WA0089.jpg"
+      },
+      {
+        "title": "micro Y2S1 final exam",
+        "ext": "pdf",
+        "path": "files/micro/exams/micro Y2S1 final exam.pdf"
+      },
+      {
+        "title": "micro نماذج",
+        "ext": "pdf",
+        "path": "files/micro/exams/micro نماذج.pdf"
+      },
+      {
+        "title": "Micro%20control%202018",
+        "ext": "pdf",
+        "path": "files/micro/exams/Micro%20control%202018.pdf"
+      },
+      {
+        "title": "micro’s exam",
+        "ext": "pdf",
+        "path": "files/micro/exams/micro’s exam.pdf"
+      },
+      {
+        "title": "نماذج اميونتي2(1)",
+        "ext": "pdf",
+        "path": "files/micro/exams/نماذج اميونتي2(1).pdf"
+      },
+      {
+        "title": "نماذج اميونتي(1)",
+        "ext": "pdf",
+        "path": "files/micro/exams/نماذج اميونتي(1).pdf"
+      },
+      {
+        "title": "نماذج اميونتي",
+        "ext": "pdf",
+        "path": "files/micro/exams/نماذج اميونتي.pdf"
+      },
+      {
+        "title": "نماذج مايكرو...1，2，3##219-3",
+        "ext": "pdf",
+        "path": "files/micro/exams/نماذج مايكرو...1，2，3##219-3.pdf"
+      },
+      {
+        "title": "نماذج مايكرو",
+        "ext": "pdf",
+        "path": "files/micro/exams/نماذج مايكرو.pdf"
+      },
+      {
+        "title": "نماذج ميكرو .；；；",
+        "ext": "pdf",
+        "path": "files/micro/exams/نماذج ميكرو .；；；.pdf"
+      },
+      {
+        "title": "نموذج المايكرو",
+        "ext": "pdf",
+        "path": "files/micro/exams/نموذج المايكرو.pdf"
+      }
+    ]
   },
   "oral_patho": {
     "lectures": [],
