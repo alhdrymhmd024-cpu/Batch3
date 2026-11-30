@@ -700,7 +700,73 @@ window.FILES_DATA = {
         "path": "files/prostho/lectures/RPD 5.pdf"
       }
     ],
-    "exams": []
+    "exams": [
+      {
+        "title": "IMG-20261109-WA0241(1)",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261109-WA0241(1).jpg"
+      },
+      {
+        "title": "IMG-20261109-WA0247(1)",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261109-WA0247(1).jpg"
+      },
+      {
+        "title": "IMG-20261109-WA0261",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261109-WA0261.jpg"
+      },
+      {
+        "title": "IMG-20261109-WA0267(1)",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261109-WA0267(1).jpg"
+      },
+      {
+        "title": "IMG-20261109-WA0272(1)",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261109-WA0272(1).jpg"
+      },
+      {
+        "title": "IMG-20261116-WA0067(1)",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261116-WA0067(1).jpg"
+      },
+      {
+        "title": "IMG-20261116-WA0068",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261116-WA0068.jpg"
+      },
+      {
+        "title": "IMG-20261116-WA0069",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261116-WA0069.jpg"
+      },
+      {
+        "title": "IMG-20261116-WA0070",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261116-WA0070.jpg"
+      },
+      {
+        "title": "IMG-20261116-WA0071(1)",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261116-WA0071(1).jpg"
+      },
+      {
+        "title": "IMG-20261116-WA0072",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261116-WA0072.jpg"
+      },
+      {
+        "title": "IMG-20261116-WA0073",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261116-WA0073.jpg"
+      },
+      {
+        "title": "IMG-20261116-WA0080",
+        "ext": "jpg",
+        "path": "files/prostho/exams/IMG-20261116-WA0080.jpg"
+      }
+    ]
   },
   "public_health": {
     "lectures": [],
