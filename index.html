@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الدفعة الدراسية - طب الأسنان</title>
+    <meta name="description" content="الأرشيف الأكاديمي للدفعة: جميع الملازم والمحاضرات ونماذج الامتحانات في مكان واحد">
+    <meta property="og:title" content="🦷 الأرشيف الأكاديمي للدفعة">
+    <meta property="og:description" content="جميع الملازم والمحاضرات ونماذج الامتحانات في مكان واحد">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #a0785a;
+            --primary-dark: #85614a;
+            --primary-light: #f3e8da;
+            --bg: #faf6f0;
+            --card-bg: #ffffff;
+            --text-main: #3e2f24;
+            --text-muted: #8a7a6b;
+            --border: #ece2d4;
+            --header-from: #efe3d0;
+            --header-to: #e2cfb4;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); line-height: 1.6; }
+        header {
+            background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+            padding: 2.5rem 1rem; text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(120, 90, 60, 0.12);
+        }
+        header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        header p { color: #6b5544; font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .search-container { max-width: 500px; margin: 0 auto; }
+        .search-input {
+            width: 100%; padding: 0.85rem 1.2rem; border-radius: 50px;
+            border: 1px solid var(--border); background: #fff; color: var(--text-main);
+            font-size: 1rem; box-shadow: 0 4px 12px rgba(120, 90, 60, 0.12); outline: none;
+        }
+        .search-input:focus { border-color: var(--primary); }
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+        .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+        .subject-card {
+            background: var(--card-bg); border-radius: 16px; padding: 1.5rem;
+            border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(120, 90, 60, 0.04);
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .subject-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(160, 120, 90, 0.15); border-color: var(--primary); }
+        .card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .icon-box {
+            width: 48px; height: 48px; background: var(--primary-light); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+        }
+        .subject-title { font-size: 1.2rem; font-weight: 700; }
+        .subject-sub { font-size: 0.85rem; color: var(--text-muted); }
+        .card-stats {
+            display: flex; gap: 1rem; font-size: 0.85rem; color: var(--text-muted);
+            border-top: 1px solid var(--border); padding-top: 0.8rem;
+        }
+        .subject-detail {
+            display: none; background: var(--card-bg); border-radius: 16px; padding: 2rem;
+            border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(120, 90, 60, 0.06);
+        }
+        .back-btn {
+            background: var(--primary-light); color: var(--text-main); border: none;
+            padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 1.5rem;
+        }
+        .back-btn:hover { background: #e8d7c1; }
+        .tabs { display: flex; gap: 1rem; border-bottom: 2px solid var(--border); margin-bottom: 1.5rem; overflow-x: auto; }
+        .tab-btn {
+            background: none; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 600;
+            color: var(--text-muted); cursor: pointer; border-bottom: 3px solid transparent;
+            margin-bottom: -2px; white-space: nowrap;
+        }
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .files-list { display: flex; flex-direction: column; gap: 0.8rem; }
+        .file-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+            padding: 1rem; border: 1px solid var(--border); border-radius: 10px; transition: background 0.2s;
+        }
+        .file-item:hover { background: var(--bg); }
+        .file-info h4 { font-size: 1rem; margin-bottom: 0.2rem; word-break: break-word; }
+        .file-info span { font-size: 0.8rem; color: var(--text-muted); }
+        .download-btn {
+            background: var(--primary); color: #fff; text-decoration: none; padding: 0.5rem 1.2rem;
+            border-radius: 8px; font-size: 0.9rem; font-weight: 600; white-space: nowrap;
+        }
+        .download-btn:hover { background: var(--primary-dark); }
+        .empty-msg { color: var(--text-muted); text-align: center; padding: 2rem; }
+        footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 2rem 1rem; }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .file-item { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            .download-btn { width: 100%; text-align: center; }
+            .tab-btn { padding: 0.75rem 0.8rem; font-size: 0.9rem; }
+            .subject-detail { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🦷 الأرشيف الأكاديمي للدفعة</h1>
+    <p>جميع الملازم، المحاضرات، ونماذج الامتحانات في مكان واحد</p>
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن مادة أو ملزمة...">
+    </div>
+</header>
+
+<div class="container">
+    <div id="subjectsGrid" class="subjects-grid"></div>
+
+    <div id="subjectDetail" class="subject-detail">
+        <button class="back-btn" onclick="showGrid()">➡️ العودة لجميع المواد</button>
+        <h2 id="detailTitle" style="margin-bottom: 0.3rem;"></h2>
+        <p id="detailSub" style="color: var(--text-muted); margin-bottom: 1.5rem;"></p>
+        <div class="tabs">
+            <button class="tab-btn active" id="tabLectures" onclick="switchTab('lectures')">📚 الملازم والمحاضرات</button>
+            <button class="tab-btn" id="tabExams" onclick="switchTab('exams')">📝 النماذج والأسئلة</button>
+        </div>
+        <div id="filesList" class="files-list"></div>
+    </div>
+</div>
+
+<footer>بالتوفيق للجميع 🤍</footer>
+
+<!-- قائمة الملفات تُنشأ تلقائياً بواسطة build.py -->
+<script src="files-data.js"></script>
+
+<script>
+    // folder = اسم مجلد المادة داخل مجلد files (لا تغيّره إلا إذا غيّرت اسم المجلد)
+    const subjectsData = [
+        { folder: "micro",         name: "Microbiology",           arName: "الأحياء الدقيقة",   icon: "🦠" },
+        { folder: "pharma",        name: "Pharmacology",           arName: "علم الأدوية",       icon: "💊" },
+        { folder: "oral_patho",    name: "Oral Pathology",         arName: "أمراض الفم",        icon: "🔬" },
+        { folder: "conserv",       name: "Conservative Dentistry", arName: "العلاج التحفظي",    icon: "🦷" },
+        { folder: "oral_surgery",  name: "Oral Surgery",           arName: "جراحة الفم",        icon: "🩺" },
+        { folder: "prostho",       name: "Prosthodontics",         arName: "التركيبات السنية",  icon: "😁" },
+        { folder: "public_health", name: "Public Health",          arName: "صحة المجتمع",       icon: "🌍" }
+    ];
+
+    const FILES = window.FILES_DATA || {};
+    let currentSubject = null;
+    let currentTab = 'lectures';
+
+    const gridEl = document.getElementById('subjectsGrid');
+    const detailEl = document.getElementById('subjectDetail');
+    const filesListEl = document.getElementById('filesList');
+    const searchInput = document.getElementById('searchInput');
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const getList = (folder, tab) => ((FILES[folder] || {})[tab]) || [];
+    const typeLabel = ext => ({pdf:'ملف PDF', ppt:'عرض تقديمي', pptx:'عرض تقديمي', doc:'ملف Word', docx:'ملف Word'}[ext] || (/^(jpg|jpeg|png|webp)$/.test(ext) ? 'صورة' : ext.toUpperCase()));
+
+    function renderGrid(filterText = '') {
+        gridEl.innerHTML = '';
+        const query = filterText.trim().toLowerCase();
+
+        const matches = subjectsData.filter(sub =>
+            !query ||
+            sub.name.toLowerCase().includes(query) ||
+            sub.arName.includes(query) ||
+            ['lectures', 'exams'].some(t => getList(sub.folder, t).some(f => f.title.toLowerCase().includes(query)))
+        );
+
+        if (matches.length === 0) {
+            gridEl.innerHTML = '<p class="empty-msg" style="grid-column: 1/-1;">لا توجد نتائج.</p>';
+            return;
+        }
+
+        matches.forEach(sub => {
+            const card = document.createElement('div');
+            card.className = 'subject-card';
+            card.onclick = () => openSubject(sub.folder);
+            card.innerHTML = `
+                <div class="card-header">
+                    <div class="icon-box">${sub.icon}</div>
+                    <div>
+                        <div class="subject-title">${sub.name}</div>
+                        <div class="subject-sub">${sub.arName}</div>
+                    </div>
+                </div>
+                <div class="card-stats">
+                    <span>📚 ${getList(sub.folder, 'lectures').length} ملزمة</span>
+                    <span>📝 ${getList(sub.folder, 'exams').length} نموذج</span>
+                </div>
+            `;
+            gridEl.appendChild(card);
+        });
+    }
+
+    function openSubject(folder) {
+        currentSubject = subjectsData.find(s => s.folder === folder);
+        currentTab = 'lectures';
+        document.getElementById('detailTitle').textContent = `${currentSubject.icon} ${currentSubject.name}`;
+        document.getElementById('detailSub').textContent = currentSubject.arName;
+        gridEl.style.display = 'none';
+        detailEl.style.display = 'block';
+        updateTabsUI();
+        renderFiles();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showGrid() {
+        detailEl.style.display = 'none';
+        gridEl.style.display = 'grid';
+        currentSubject = null;
+    }
+
+    function switchTab(tab) { currentTab = tab; updateTabsUI(); renderFiles(); }
+
+    function updateTabsUI() {
+        document.getElementById('tabLectures').classList.toggle('active', currentTab === 'lectures');
+        document.getElementById('tabExams').classList.toggle('active', currentTab === 'exams');
+    }
+
+    function renderFiles() {
+        const list = getList(currentSubject.folder, currentTab);
+        filesListEl.innerHTML = '';
+
+        if (list.length === 0) {
+            filesListEl.innerHTML = `<p class="empty-msg">${currentTab === 'lectures' ? 'لا توجد ملازم مرفوعة لهذه المادة حالياً.' : 'لا توجد نماذج مرفوعة لهذه المادة حالياً.'}</p>`;
+            return;
+        }
+
+        list.forEach(file => {
+            const item = document.createElement('div');
+            item.className = 'file-item';
+            item.innerHTML = `
+                <div class="file-info">
+                    <h4>${esc(file.title)}</h4>
+                    <span>${typeLabel(file.ext)}</span>
+                </div>
+                <a href="${encodeURI(file.path)}" target="_blank" class="download-btn">فتح / تحميل 📥</a>
+            `;
+            filesListEl.appendChild(item);
+        });
+    }
+
+    searchInput.addEventListener('input', (e) => {
+        if (currentSubject) showGrid();
+        renderGrid(e.target.value);
+    });
+
+    renderGrid();
+</script>
+
+</body>
+</html>
