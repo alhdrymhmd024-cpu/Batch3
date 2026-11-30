@@ -378,7 +378,28 @@ window.FILES_DATA = {
         "path": "files/oral_surgery/lectures/‏بلا عنوان-1.pdf"
       }
     ],
-    "exams": []
+    "exams": [
+      {
+        "title": "IMG-20261109-WA0103(2)",
+        "ext": "jpg",
+        "path": "files/oral_surgery/exams/IMG-20261109-WA0103(2).jpg"
+      },
+      {
+        "title": "IMG-20261120-WA0002(1)",
+        "ext": "jpg",
+        "path": "files/oral_surgery/exams/IMG-20261120-WA0002(1).jpg"
+      },
+      {
+        "title": "IMG-20261120-WA0006(1)",
+        "ext": "jpg",
+        "path": "files/oral_surgery/exams/IMG-20261120-WA0006(1).jpg"
+      },
+      {
+        "title": "IMG-20261120-WA0008(1)",
+        "ext": "jpg",
+        "path": "files/oral_surgery/exams/IMG-20261120-WA0008(1).jpg"
+      }
+    ]
   },
   "pharma": {
     "lectures": [
