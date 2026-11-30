@@ -1,7 +1,58 @@
 window.FILES_DATA = {
   "conserv": {
     "lectures": [],
-    "exams": []
+    "exams": [
+      {
+        "title": "IMG-20261025-WA0013",
+        "ext": "jpg",
+        "path": "files/conserv/exams/IMG-20261025-WA0013.jpg"
+      },
+      {
+        "title": "IMG-20261025-WA0027",
+        "ext": "jpg",
+        "path": "files/conserv/exams/IMG-20261025-WA0027.jpg"
+      },
+      {
+        "title": "IMG-20261025-WA0036(1)",
+        "ext": "jpg",
+        "path": "files/conserv/exams/IMG-20261025-WA0036(1).jpg"
+      },
+      {
+        "title": "IMG-20261025-WA0036(2)",
+        "ext": "jpg",
+        "path": "files/conserv/exams/IMG-20261025-WA0036(2).jpg"
+      },
+      {
+        "title": "IMG-20261113-WA0065(1)",
+        "ext": "jpg",
+        "path": "files/conserv/exams/IMG-20261113-WA0065(1).jpg"
+      },
+      {
+        "title": "IMG-20261114-WA0014",
+        "ext": "jpg",
+        "path": "files/conserv/exams/IMG-20261114-WA0014.jpg"
+      },
+      {
+        "title": "IMG-20261130-WA0008",
+        "ext": "jpeg",
+        "path": "files/conserv/exams/IMG-20261130-WA0008.jpeg"
+      },
+      {
+        "title": "IMG-20261130-WA0010",
+        "ext": "jpg",
+        "path": "files/conserv/exams/IMG-20261130-WA0010.jpg"
+      },
+      {
+        "title": "IMG-20261130-WA0011",
+        "ext": "jpeg",
+        "path": "files/conserv/exams/IMG-20261130-WA0011.jpeg"
+      },
+      {
+        "title": "IMG-20261130-WA0013",
+        "ext": "jpg",
+        "path": "files/conserv/exams/IMG-20261130-WA0013.jpg"
+      }
+    ]
   },
   "micro": {
     "lectures": [
