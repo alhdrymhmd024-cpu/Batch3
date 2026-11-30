@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤقت المذاكرة - الدفعة السابعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#a0785a;--primary-dark:#85614a;--primary-light:#f3e8da;--bg:#faf6f0;--card:#fff;--text:#3e2f24;--muted:#8a7a6b;--border:#ece2d4;--break:#6b8f71;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+header{background:linear-gradient(135deg,#efe3d0,#e2cfb4);padding:1.5rem 1rem;text-align:center;box-shadow:0 4px 6px -1px rgba(120,90,60,.12)}
+header h1{font-size:1.5rem}
+header a{display:inline-block;margin-top:.5rem;color:var(--primary-dark);font-weight:600;text-decoration:none}
+main{max-width:520px;margin:1.5rem auto;padding:0 1rem;display:flex;flex-direction:column;gap:1.2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;box-shadow:0 2px 6px rgba(120,90,60,.06)}
+.modes{display:flex;gap:.5rem;justify-content:center;margin-bottom:1rem}
+.mode{border:1px solid var(--border);background:#fff;color:var(--muted);padding:.45rem 1.1rem;border-radius:50px;font-weight:600;cursor:pointer;font-size:.9rem}
+.mode.active{background:var(--primary);border-color:var(--primary);color:#fff}
+body.break .mode.active{background:var(--break);border-color:var(--break)}
+.time{font-size:4.5rem;font-weight:700;text-align:center;letter-spacing:2px;direction:ltr;color:var(--primary-dark)}
+body.break .time{color:var(--break)}
+.bar{height:8px;background:var(--primary-light);border-radius:8px;overflow:hidden;margin:.5rem 0 1.2rem}
+.bar div{height:100%;width:0;background:var(--primary);transition:width .5s linear}
+body.break .bar div{background:var(--break)}
+.controls{display:flex;gap:.6rem;justify-content:center}
+.btn{border:none;border-radius:10px;padding:.7rem 1.6rem;font-weight:700;font-size:1rem;cursor:pointer}
+.btn.main{background:var(--primary);color:#fff;min-width:130px}
+body.break .btn.main{background:var(--break)}
+.btn.sec{background:var(--primary-light);color:var(--text)}
+.sessions{text-align:center;color:var(--muted);font-size:.9rem;margin-top:1rem}
+h2{font-size:1.15rem;margin-bottom:.8rem}
+.add{display:flex;gap:.5rem;margin-bottom:.8rem}
+.add input{flex:1;padding:.7rem 1rem;border:1px solid var(--border);border-radius:10px;font-size:1rem;outline:none;min-width:0}
+.add input:focus{border-color:var(--primary)}
+.add button{background:var(--primary);color:#fff;border:none;border-radius:10px;padding:0 1.1rem;font-size:1.4rem;cursor:pointer}
+ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+li{display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;border:1px solid var(--border);border-radius:10px}
+li input{width:20px;height:20px;accent-color:var(--primary);flex-shrink:0}
+li span{flex:1;word-break:break-word}
+li.done span{text-decoration:line-through;color:var(--muted)}
+li button{background:none;border:none;color:#b55;font-size:1.1rem;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:1rem}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;font-size:.85rem;color:var(--muted)}
+.foot button{background:none;border:none;color:var(--primary-dark);font-weight:600;cursor:pointer;font-size:.85rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>⏱️ مؤقت المذاكرة</h1>
+  <a href="index.html">➡️ العودة للأرشيف</a>
+</header>
+<main>
+  <section class="card">
+    <div class="modes">
+      <button class="mode active" id="mFocus" onclick="setMode('focus')">مذاكرة 25</button>
+      <button class="mode" id="mBreak" onclick="setMode('break')">راحة 5</button>
+    </div>
+    <div class="time" id="time">25:00</div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="controls">
+      <button class="btn main" id="startBtn" onclick="toggle()">ابدأ</button>
+      <button class="btn sec" onclick="resetTimer()">إعادة</button>
+    </div>
+    <div class="sessions">جلسات المذاكرة اليوم: <b id="sessions">0</b></div>
+  </section>
+
+  <section class="card">
+    <h2>✅ مهام اليوم</h2>
+    <div class="add">
+      <input id="taskInput" type="text" placeholder="اكتب مهمة جديدة..." maxlength="120">
+      <button onclick="addTask()" aria-label="إضافة">+</button>
+    </div>
+    <ul id="list"></ul>
+    <div class="foot"><span id="count"></span><button onclick="clearDone()">مسح المنجز</button></div>
+  </section>
+</main>
+<footer>الدفعة السابعة · إعداد محمد عمر 🤍</footer>
+
+<script>
+const DUR={focus:25*60,break:5*60};
+let mode='focus', left=DUR.focus, running=false, endAt=0, tick=null;
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+
+// ---- المؤقت ----
+function render(){
+  const m=String(Math.floor(left/60)).padStart(2,'0'), s=String(left%60).padStart(2,'0');
+  $('time').textContent=m+':'+s;
+  $('prog').style.width=((DUR[mode]-left)/DUR[mode]*100)+'%';
+  $('startBtn').textContent=running?'إيقاف مؤقت':'ابدأ';
+  document.title=(running?m+':'+s+' · ':'')+'مؤقت المذاكرة';
+}
+function setMode(m){
+  mode=m; running=false; clearInterval(tick); left=DUR[m];
+  document.body.classList.toggle('break',m==='break');
+  $('mFocus').classList.toggle('active',m==='focus');
+  $('mBreak').classList.toggle('active',m==='break');
+  render();
+}
+function toggle(){
+  if(running){running=false;clearInterval(tick);render();return}
+  running=true; endAt=Date.now()+left*1000;
+  tick=setInterval(update,250); render();
+}
+function update(){
+  left=Math.max(0,Math.round((endAt-Date.now())/1000));
+  if(left===0){finish();return}
+  render();
+}
+function resetTimer(){running=false;clearInterval(tick);left=DUR[mode];render()}
+function finish(){
+  clearInterval(tick); running=false; beep();
+  if(mode==='focus'){
+    const d=load('pomo_sessions',{date:today(),n:0});
+    if(d.date!==today()){d.date=today();d.n=0}
+    d.n++; store('pomo_sessions',d); showSessions();
+    if(navigator.vibrate)navigator.vibrate([300,150,300]);
+    setMode('break');
+  } else setMode('focus');
+}
+function beep(){
+  try{
+    const c=new (window.AudioContext||window.webkitAudioContext)();
+    [0,.35,.7].forEach(t=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.frequency.value=880;o.connect(g);g.connect(c.destination);
+      g.gain.setValueAtTime(.25,c.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.3);
+      o.start(c.currentTime+t);o.stop(c.currentTime+t+.3);
+    });
+  }catch(e){}
+}
+function showSessions(){
+  const d=load('pomo_sessions',{date:today(),n:0});
+  $('sessions').textContent=d.date===today()?d.n:0;
+}
+
+// ---- المهام ----
+let tasks=load('pomo_tasks',[]);
+function save(){store('pomo_tasks',tasks)}
+function drawTasks(){
+  const ul=$('list'); ul.innerHTML='';
+  if(!tasks.length){ul.innerHTML='<div class="empty">ما فيه مهام، أضف أول مهمة 👆</div>'}
+  tasks.forEach((t,i)=>{
+    const li=document.createElement('li'); if(t.done)li.className='done';
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=t.done;
+    cb.onchange=()=>{tasks[i].done=cb.checked;save();drawTasks()};
+    const sp=document.createElement('span'); sp.textContent=t.text;
+    const del=document.createElement('button'); del.textContent='✕'; del.setAttribute('aria-label','حذف');
+    del.onclick=()=>{tasks.splice(i,1);save();drawTasks()};
+    li.append(cb,sp,del); ul.appendChild(li);
+  });
+  const done=tasks.filter(t=>t.done).length;
+  $('count').textContent=tasks.length?`أنجزت ${done} من ${tasks.length}`:'';
+}
+function addTask(){
+  const v=$('taskInput').value.trim(); if(!v)return;
+  tasks.push({text:v,done:false}); $('taskInput').value=''; save(); drawTasks();
+}
+function clearDone(){tasks=tasks.filter(t=>!t.done);save();drawTasks()}
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+
+render(); showSessions(); drawTasks();
+</script>
+</body>
+</html>

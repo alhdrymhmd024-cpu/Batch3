@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبر نفسك - الدفعة السابعة</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#a0785a;--primary-dark:#85614a;--primary-light:#f3e8da;--bg:#faf6f0;--card:#fff;--text:#3e2f24;--muted:#8a7a6b;--border:#ece2d4;--ok:#3f8f55;--okbg:#e6f4ea;--bad:#c0463e;--badbg:#fbe9e7;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+header{background:linear-gradient(135deg,#efe3d0,#e2cfb4);padding:1.5rem 1rem;text-align:center;box-shadow:0 4px 6px -1px rgba(120,90,60,.12)}
+header h1{font-size:1.5rem}
+header a{display:inline-block;margin-top:.5rem;color:var(--primary-dark);font-weight:600;text-decoration:none}
+main{max-width:640px;margin:1.5rem auto;padding:0 1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;box-shadow:0 2px 6px rgba(120,90,60,.06)}
+h2{font-size:1.15rem;margin-bottom:1rem}
+.list{display:flex;flex-direction:column;gap:.7rem}
+.item{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;text-align:right;background:#fff;border:1px solid var(--border);border-radius:12px;padding:.9rem 1rem;font-size:1rem;cursor:pointer;color:var(--text)}
+.item:hover{border-color:var(--primary);background:var(--bg)}
+.item small{color:var(--muted);white-space:nowrap}
+.item.disabled{opacity:.5;cursor:default}
+.item.disabled:hover{border-color:var(--border);background:#fff}
+.back{background:var(--primary-light);border:none;border-radius:8px;padding:.45rem 1rem;font-weight:600;cursor:pointer;margin-bottom:1rem;color:var(--text)}
+.top{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:.5rem}
+.bar{height:8px;background:var(--primary-light);border-radius:8px;overflow:hidden;margin-bottom:1.2rem}
+.bar div{height:100%;background:var(--primary);transition:width .3s}
+.q{font-size:1.15rem;font-weight:700;margin-bottom:1rem;direction:auto;white-space:pre-wrap}
+.opts{display:flex;flex-direction:column;gap:.6rem}
+.opt{display:flex;gap:.7rem;align-items:flex-start;text-align:right;background:#fff;border:2px solid var(--border);border-radius:12px;padding:.8rem 1rem;font-size:1rem;cursor:pointer;color:var(--text);direction:auto}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt .l{font-weight:700;color:var(--primary-dark);flex-shrink:0}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;font-weight:600}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--badbg);color:var(--bad)}
+.fb p{font-weight:400;color:var(--text);margin-top:.3rem;direction:auto}
+.next{margin-top:1rem;width:100%;background:var(--primary);color:#fff;border:none;border-radius:10px;padding:.8rem;font-size:1rem;font-weight:700;cursor:pointer}
+.score{text-align:center}
+.score .big{font-size:3.2rem;font-weight:700;color:var(--primary-dark)}
+.score .pct{font-size:1.2rem;margin:.3rem 0 1rem}
+.score .msg{color:var(--muted);margin-bottom:1.2rem}
+.row{display:flex;gap:.6rem}
+.row button{flex:1;border:none;border-radius:10px;padding:.8rem;font-weight:700;font-size:1rem;cursor:pointer}
+.b1{background:var(--primary);color:#fff}
+.b2{background:var(--primary-light);color:var(--text)}
+.empty{color:var(--muted);text-align:center;padding:1rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 اختبر نفسك</h1>
+  <a href="index.html">➡️ العودة للأرشيف</a>
+</header>
+<main><div class="card" id="app"></div></main>
+<footer>الدفعة السابعة · إعداد محمد عمر 🤍</footer>
+
+<script src="quiz-data.js"></script>
+<script>
+const SUBJECTS=[
+ {f:"micro",n:"الأحياء الدقيقة",i:"🦠"},{f:"pharma",n:"علم الأدوية",i:"💊"},
+ {f:"oral_patho",n:"أمراض الفم",i:"🔬"},{f:"conserv",n:"العلاج التحفظي",i:"🦷"},
+ {f:"oral_surgery",n:"جراحة الفم",i:"🩺"},{f:"prostho",n:"التركيبات السنية",i:"😁"},
+ {f:"public_health",n:"صحة المجتمع",i:"🌍"}
+];
+const DATA=window.QUIZ_DATA||{};
+const app=document.getElementById('app');
+let subj=null, quiz=null, idx=0, score=0, answered=false;
+const L=['أ','ب','ج','د','هـ','و'];
+
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function clear(){app.innerHTML=''}
+
+function home(){
+  subj=quiz=null; clear();
+  app.appendChild(el('h2','','اختر المادة'));
+  const list=el('div','list');
+  SUBJECTS.forEach(s=>{
+    const n=(DATA[s.f]||[]).length;
+    const b=el('button','item'+(n?'':' disabled'));
+    b.append(el('span','',s.i+' '+s.n), el('small','',n?n+' نموذج':'قريباً'));
+    if(n)b.onclick=()=>pickQuiz(s);
+    list.appendChild(b);
+  });
+  app.appendChild(list);
+}
+function pickQuiz(s){
+  subj=s; clear();
+  const back=el('button','back','➡️ المواد'); back.onclick=home; app.appendChild(back);
+  app.appendChild(el('h2','',s.i+' '+s.n));
+  const list=el('div','list');
+  (DATA[s.f]||[]).forEach(q=>{
+    const b=el('button','item');
+    b.append(el('span','',q.title), el('small','',q.questions.length+' سؤال'));
+    b.onclick=()=>start(q);
+    list.appendChild(b);
+  });
+  app.appendChild(list);
+}
+function start(q){
+  if(!q.questions.length){return}
+  quiz=q; idx=0; score=0; question();
+}
+function question(){
+  answered=false; clear();
+  const q=quiz.questions[idx], total=quiz.questions.length;
+  const back=el('button','back','➡️ إنهاء'); back.onclick=()=>pickQuiz(subj); app.appendChild(back);
+  const top=el('div','top'); top.append(el('span','',quiz.title), el('span','','سؤال '+(idx+1)+' من '+total));
+  app.appendChild(top);
+  const bar=el('div','bar'), fill=el('div'); fill.style.width=(idx/total*100)+'%'; bar.appendChild(fill); app.appendChild(bar);
+  app.appendChild(el('div','q',q.q));
+  const box=el('div','opts'), btns=[];
+  q.options.forEach((o,i)=>{
+    const b=el('button','opt'); b.append(el('span','l',L[i]+')'), el('span','',o));
+    b.onclick=()=>choose(i,btns,q);
+    btns.push(b); box.appendChild(b);
+  });
+  app.appendChild(box);
+}
+function choose(i,btns,q){
+  if(answered)return; answered=true;
+  const ok=i===q.answer; if(ok)score++;
+  btns.forEach((b,j)=>{b.disabled=true; if(j===q.answer)b.classList.add('right'); else if(j===i)b.classList.add('wrong')});
+  const fb=el('div','fb '+(ok?'ok':'no'),ok?'✅ إجابة صحيحة':'❌ إجابة خاطئة، الصحيحة: '+L[q.answer]);
+  if(q.explanation)fb.appendChild(el('p','',q.explanation));
+  app.appendChild(fb);
+  const last=idx===quiz.questions.length-1;
+  const nb=el('button','next',last?'عرض النتيجة':'السؤال التالي ⬅️');
+  nb.onclick=()=>{if(last)result();else{idx++;question()}};
+  app.appendChild(nb);
+}
+function result(){
+  clear(); const total=quiz.questions.length, pct=Math.round(score/total*100);
+  const d=el('div','score');
+  d.append(el('div','',pct>=85?'🏆':pct>=60?'👏':'💪'),
+    el('div','big',score+' / '+total),
+    el('div','pct','النسبة: '+pct+'%'),
+    el('div','msg',pct>=85?'ممتاز، استمر!':pct>=60?'جيد، راجع الأسئلة اللي أخطأت فيها':'ما عليك، راجع الملزمة وأعد المحاولة'));
+  const row=el('div','row'), a=el('button','b1','إعادة النموذج'), b=el('button','b2','نماذج أخرى');
+  a.onclick=()=>start(quiz); b.onclick=()=>pickQuiz(subj);
+  row.append(a,b); d.appendChild(row); app.appendChild(d);
+}
+home();
+</script>
+</body>
+</html>
