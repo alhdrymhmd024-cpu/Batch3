@@ -11,10 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Create folders
+        run: |
+          for s in micro pharma oral_patho conserv oral_surgery prostho public_health; do
+            for t in lectures exams; do
+              mkdir -p files/$s/$t
+              [ -f files/$s/$t/_here.txt ] || echo x > files/$s/$t/_here.txt
+            done
+          done
       - run: python build.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add files-data.js
+          git add files files-data.js
           git diff --cached --quiet || (git commit -m "update files list" && git push)
