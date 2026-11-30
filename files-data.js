@@ -321,7 +321,63 @@ window.FILES_DATA = {
     "exams": []
   },
   "oral_surgery": {
-    "lectures": [],
+    "lectures": [
+      {
+        "title": "DOC-20260722-WA0032",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/DOC-20260722-WA0032.pdf"
+      },
+      {
+        "title": "DOC-20260722-WA0034",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/DOC-20260722-WA0034.pdf"
+      },
+      {
+        "title": "DOC-20260722-WA0035",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/DOC-20260722-WA0035.pdf"
+      },
+      {
+        "title": "DOC-20260722-WA0036",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/DOC-20260722-WA0036.pdf"
+      },
+      {
+        "title": "DOC-20260722-WA0039",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/DOC-20260722-WA0039.pdf"
+      },
+      {
+        "title": "DOC-20260722-WA0040",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/DOC-20260722-WA0040.pdf"
+      },
+      {
+        "title": "DOC-20260722-WA0042",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/DOC-20260722-WA0042.pdf"
+      },
+      {
+        "title": "ادوات عيادة الاسنان",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/ادوات عيادة الاسنان.pdf"
+      },
+      {
+        "title": "صور التكنك حق شبتر المندبل",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/صور التكنك حق شبتر المندبل.pdf"
+      },
+      {
+        "title": "صور سرجري التكنيك",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/صور سرجري التكنيك.pdf"
+      },
+      {
+        "title": "‏بلا عنوان-1",
+        "ext": "pdf",
+        "path": "files/oral_surgery/lectures/‏بلا عنوان-1.pdf"
+      }
+    ],
     "exams": []
   },
   "pharma": {
