@@ -33,9 +33,23 @@ body{background:var(--bg);color:var(--text)}
 </div>
 <div id="pages"><div class="msg" id="status">جاري تحميل الملف...</div></div>
 
+<script src="pdf.fonts.js"></script>
 <script type="module">
 import * as pdfjsLib from './pdf.lib.js';
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.lib.js', location.href).href;
+
+// خطوط PDF القياسية مدمجة في الموقع (بدونها تظهر الحروف متباعدة)
+const FONTS = window.PDF_STD_FONTS || {};
+const realFetch = window.fetch.bind(window);
+window.fetch = (u, o) => {
+  const m = String((u && u.url) || u).match(/__fonts\/([^?#]+)$/);
+  if (m && FONTS[decodeURIComponent(m[1])]) {
+    const bin = atob(FONTS[decodeURIComponent(m[1])]), a = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    return Promise.resolve(new Response(a, { status: 200 }));
+  }
+  return realFetch(u, o);
+};
 
 const params = new URLSearchParams(location.search);
 const file = params.get('file') || '';
@@ -84,7 +98,7 @@ function layout() {
 }
 
 try {
-  pdf = await pdfjsLib.getDocument({ url: encodeURI(file) }).promise;
+  pdf = await pdfjsLib.getDocument({ url: encodeURI(file), standardFontDataUrl: './__fonts/', useWorkerFetch: false, useSystemFonts: false, disableFontFace: true }).promise;
   const first = await pdf.getPage(1); const v = first.getViewport({ scale: 1 }); baseRatio = v.height / v.width;
   pagesEl.innerHTML = '';
   for (let i = 1; i <= pdf.numPages; i++) {
