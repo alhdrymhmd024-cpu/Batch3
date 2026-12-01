@@ -316,7 +316,13 @@ window.FILES_DATA = {
         "path": "files/micro/exams/نموذج المايكرو.pdf"
       }
     ],
-    "recordings": []
+    "recordings": [
+      {
+        "title": "Lecture 01 Intro.link",
+        "ext": "",
+        "path": "files/micro/recordings/Lecture_01_Intro.link."
+      }
+    ]
   },
   "oral_patho": {
     "lectures": [],
