@@ -790,7 +790,13 @@ window.FILES_DATA = {
     ]
   },
   "public_health": {
-    "lectures": [],
+    "lectures": [
+      {
+        "title": "الاسنان Public Health 2 ٠٧٠٤١٢",
+        "ext": "pdf",
+        "path": "files/public_health/lectures/الاسنان Public Health 2_٠٧٠٤١٢.pdf"
+      }
+    ],
     "exams": []
   }
 };
