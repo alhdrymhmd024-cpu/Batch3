@@ -318,7 +318,28 @@ window.FILES_DATA = {
   },
   "oral_patho": {
     "lectures": [],
-    "exams": []
+    "exams": [
+      {
+        "title": "IMG-20261107-WA0025",
+        "ext": "jpg",
+        "path": "files/oral_patho/exams/IMG-20261107-WA0025.jpg"
+      },
+      {
+        "title": "IMG-20261107-WA0026",
+        "ext": "jpg",
+        "path": "files/oral_patho/exams/IMG-20261107-WA0026.jpg"
+      },
+      {
+        "title": "IMG-20261127-WA0008",
+        "ext": "jpg",
+        "path": "files/oral_patho/exams/IMG-20261127-WA0008.jpg"
+      },
+      {
+        "title": "IMG-20261127-WA0009",
+        "ext": "jpg",
+        "path": "files/oral_patho/exams/IMG-20261127-WA0009.jpg"
+      }
+    ]
   },
   "oral_surgery": {
     "lectures": [
