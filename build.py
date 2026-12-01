@@ -11,10 +11,14 @@ for subject in sorted(os.listdir(FILES)):
         tp = os.path.join(sp, tab)
         items = []
         if os.path.isdir(tp):
-            for fn in sorted(os.listdir(tp), key=nat):
+            names = os.listdir(tp)
+            pdf_stems = {os.path.splitext(n)[0].lower() for n in names if n.lower().endswith(".pdf")}
+            for fn in sorted(names, key=nat):
                 if fn.startswith((".", "_")): continue
                 name, ext = os.path.splitext(fn)
                 ext = ext.lstrip(".").lower()
+                # إذا فيه PDF بنفس الاسم (محوّل من الباور بوينت أو الوورد) نعرض الـ PDF بس
+                if ext in ("ppt", "pptx", "doc", "docx") and name.lower() in pdf_stems: continue
                 path = f"files/{subject}/{tab}/{fn}"
                 if ext == "link":
                     with open(os.path.join(tp, fn), encoding="utf-8") as f:
