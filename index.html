@@ -101,6 +101,8 @@ svg{display:block}
 .file-info span{font-size:.8rem;color:var(--muted)}
 .download-btn{background:var(--primary);color:#fff;text-decoration:none;padding:.5rem 1.1rem;border-radius:50px;font-size:.88rem;font-weight:700;white-space:nowrap}
 .download-btn:hover{background:var(--primary-dark)}
+.btns{display:flex;gap:.4rem}
+.download-btn.alt{background:var(--primary-light);color:var(--primary-dark)}
 .empty-msg{color:var(--muted);text-align:center;padding:2rem 1rem}
 .empty-msg svg{width:64px;margin:0 auto .6rem;color:var(--primary);opacity:.45}
 
@@ -112,6 +114,9 @@ footer b{color:var(--primary-dark)}
   .mascot{width:92px}
   .file-item{flex-wrap:wrap}
   .download-btn{width:100%;text-align:center}
+  .btns{width:100%}
+  .btns .download-btn:first-child{flex:1}
+  .btns .download-btn.alt{width:auto;padding:.5rem 1rem}
   .detail-body{padding:1rem 1rem 1.4rem}
 }
 </style>
@@ -328,13 +333,19 @@ footer b{color:var(--primary-dark)}
       const item = document.createElement('div');
       item.className = 'file-item';
       const rec = currentTab === 'recordings';
+      const isPdf = !rec && file.ext === 'pdf' && file.path.startsWith('files/');
+      const isOffice = !rec && /^(pptx?|docx?)$/.test(file.ext) && file.path.startsWith('files/');
       item.innerHTML = `
         <div class="ftype ${rec ? 'rec' : typeClass(file.ext)}">${rec ? '🎥' : esc(file.ext === 'link' ? '🔗' : file.ext.toUpperCase().slice(0, 4))}</div>
         <div class="file-info">
           <h4>${esc(file.title)}</h4>
           <span>${rec ? 'تسجيل محاضرة' : typeLabel(file.ext)}</span>
         </div>
-        <a href="${encodeURI(file.path)}" target="_blank" rel="noopener" class="download-btn">${rec ? 'شاهد ▶️' : 'فتح / تحميل 📥'}</a>`;
+        ${isOffice
+          ? `<div class="btns"><a href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(new URL(file.path, location.href).href)}" target="_blank" rel="noopener" class="download-btn">عرض 👁️</a><a href="${encodeURI(file.path)}" download class="download-btn alt">📥</a></div>`
+          : isPdf
+          ? `<div class="btns"><a href="viewer.html?file=${encodeURIComponent(file.path)}&title=${encodeURIComponent(file.title)}" class="download-btn">عرض 👁️</a><a href="${encodeURI(file.path)}" download class="download-btn alt">📥</a></div>`
+          : `<a href="${encodeURI(file.path)}" target="_blank" rel="noopener" class="download-btn">${rec ? 'شاهد ▶️' : 'فتح / تحميل 📥'}</a>`}`;
       filesListEl.appendChild(item);
     });
   }
