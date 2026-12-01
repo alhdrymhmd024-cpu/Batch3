@@ -67,8 +67,8 @@ svg{display:block}
 .icon-box svg{width:30px;height:30px}
 .subject-title{font-size:1.05rem;font-weight:800;line-height:1.3}
 .subject-sub{font-size:.88rem;color:var(--muted)}
-.card-stats{display:flex;gap:.5rem;position:relative;z-index:1}
-.pill{background:var(--primary-light);color:var(--primary-dark);border-radius:50px;padding:.2rem .8rem;font-size:.82rem;font-weight:700}
+.card-stats{display:flex;flex-wrap:wrap;gap:.4rem;position:relative;z-index:1}
+.pill{background:var(--primary-light);color:var(--primary-dark);border-radius:50px;padding:.2rem .7rem;font-size:.8rem;font-weight:700}
 
 /* ===== صفحة المادة ===== */
 .subject-detail{display:none;background:var(--card);border-radius:22px;border:1px solid var(--border);
@@ -84,7 +84,7 @@ svg{display:block}
 .detail-head p{opacity:.9}
 .detail-body{padding:1.2rem 1.5rem 1.8rem}
 .tabs{display:flex;gap:.5rem;background:var(--primary-light);padding:.35rem;border-radius:50px;margin-bottom:1.2rem}
-.tab-btn{flex:1;background:none;border:none;padding:.6rem .8rem;font-size:.95rem;font-weight:700;color:var(--muted);
+.tab-btn{flex:1;background:none;border:none;padding:.6rem .4rem;font-size:.9rem;font-weight:700;color:var(--muted);
   cursor:pointer;border-radius:50px;white-space:nowrap}
 .tab-btn.active{background:#fff;color:var(--primary-dark);box-shadow:0 3px 8px rgba(14,100,110,.15)}
 .files-list{display:flex;flex-direction:column;gap:.7rem}
@@ -95,6 +95,7 @@ svg{display:block}
 .ftype.pdf{background:#fde8e6;color:#c0463e}
 .ftype.doc{background:#e5eefc;color:#2f5fb3}
 .ftype.ppt{background:#fff0dc;color:#c26a12}
+.ftype.rec{background:#ede7fb;color:#6a4bc4;font-size:1.3rem}
 .file-info{flex:1;min-width:0}
 .file-info h4{font-size:1rem;margin-bottom:.1rem;word-break:break-word}
 .file-info span{font-size:.8rem;color:var(--muted)}
@@ -196,8 +197,9 @@ footer b{color:var(--primary-dark)}
     </div>
     <div class="detail-body">
       <div class="tabs">
-        <button class="tab-btn active" id="tabLectures" onclick="switchTab('lectures')">📚 الملازم والمحاضرات</button>
-        <button class="tab-btn" id="tabExams" onclick="switchTab('exams')">📝 النماذج والأسئلة</button>
+        <button class="tab-btn active" id="tabLectures" onclick="switchTab('lectures')">📚 الملازم</button>
+        <button class="tab-btn" id="tabExams" onclick="switchTab('exams')">📝 النماذج</button>
+        <button class="tab-btn" id="tabRecordings" onclick="switchTab('recordings')">🎥 التسجيلات</button>
       </div>
       <div id="filesList" class="files-list"></div>
     </div>
@@ -245,12 +247,13 @@ footer b{color:var(--primary-dark)}
   const typeClass = ext => /^pdf$/.test(ext) ? 'pdf' : /^docx?$/.test(ext) ? 'doc' : /^pptx?$/.test(ext) ? 'ppt' : '';
 
   function renderStats() {
-    let l = 0, e = 0;
-    subjectsData.forEach(s => { l += getList(s.folder, 'lectures').length; e += getList(s.folder, 'exams').length; });
+    let l = 0, e = 0, r = 0;
+    subjectsData.forEach(s => { l += getList(s.folder, 'lectures').length; e += getList(s.folder, 'exams').length; r += getList(s.folder, 'recordings').length; });
     document.getElementById('stats').innerHTML =
       `<span class="stat"><b>${subjectsData.length}</b>مواد</span>` +
       `<span class="stat"><b>${l}</b>ملزمة</span>` +
-      `<span class="stat"><b>${e}</b>نموذج</span>`;
+      `<span class="stat"><b>${e}</b>نموذج</span>` +
+      `<span class="stat"><b>${r}</b>تسجيل</span>`;
   }
 
   function renderGrid(filterText = '') {
@@ -260,7 +263,7 @@ footer b{color:var(--primary-dark)}
       !query ||
       sub.name.toLowerCase().includes(query) ||
       sub.arName.includes(query) ||
-      ['lectures', 'exams'].some(t => getList(sub.folder, t).some(f => f.title.toLowerCase().includes(query)))
+      ['lectures', 'exams', 'recordings'].some(t => getList(sub.folder, t).some(f => f.title.toLowerCase().includes(query)))
     );
     if (matches.length === 0) {
       gridEl.innerHTML = '<p class="empty-msg" style="grid-column: 1/-1;">لا توجد نتائج.</p>';
@@ -281,6 +284,7 @@ footer b{color:var(--primary-dark)}
         <div class="card-stats">
           <span class="pill">📚 ${getList(sub.folder, 'lectures').length} ملزمة</span>
           <span class="pill">📝 ${getList(sub.folder, 'exams').length} نموذج</span>
+          <span class="pill">🎥 ${getList(sub.folder, 'recordings').length} تسجيل</span>
         </div>`;
       gridEl.appendChild(card);
     });
@@ -310,25 +314,27 @@ footer b{color:var(--primary-dark)}
   function updateTabsUI() {
     document.getElementById('tabLectures').classList.toggle('active', currentTab === 'lectures');
     document.getElementById('tabExams').classList.toggle('active', currentTab === 'exams');
+    document.getElementById('tabRecordings').classList.toggle('active', currentTab === 'recordings');
   }
 
   function renderFiles() {
     const list = getList(currentSubject.folder, currentTab);
     filesListEl.innerHTML = '';
     if (list.length === 0) {
-      filesListEl.innerHTML = `<div class="empty-msg"><svg viewBox="0 0 64 64"><use href="#tooth"/></svg>${currentTab === 'lectures' ? 'لا توجد ملازم مرفوعة لهذه المادة حالياً.' : 'لا توجد نماذج مرفوعة لهذه المادة حالياً.'}</div>`;
+      filesListEl.innerHTML = `<div class="empty-msg"><svg viewBox="0 0 64 64"><use href="#tooth"/></svg>${({lectures:'لا توجد ملازم مرفوعة لهذه المادة حالياً.', exams:'لا توجد نماذج مرفوعة لهذه المادة حالياً.', recordings:'لا توجد تسجيلات لهذه المادة حالياً.'})[currentTab]}</div>`;
       return;
     }
     list.forEach(file => {
       const item = document.createElement('div');
       item.className = 'file-item';
+      const rec = currentTab === 'recordings';
       item.innerHTML = `
-        <div class="ftype ${typeClass(file.ext)}">${esc(file.ext === 'link' ? '🔗' : file.ext.toUpperCase().slice(0, 4))}</div>
+        <div class="ftype ${rec ? 'rec' : typeClass(file.ext)}">${rec ? '🎥' : esc(file.ext === 'link' ? '🔗' : file.ext.toUpperCase().slice(0, 4))}</div>
         <div class="file-info">
           <h4>${esc(file.title)}</h4>
-          <span>${typeLabel(file.ext)}</span>
+          <span>${rec ? 'تسجيل محاضرة' : typeLabel(file.ext)}</span>
         </div>
-        <a href="${encodeURI(file.path)}" target="_blank" rel="noopener" class="download-btn">فتح / تحميل 📥</a>`;
+        <a href="${encodeURI(file.path)}" target="_blank" rel="noopener" class="download-btn">${rec ? 'شاهد ▶️' : 'فتح / تحميل 📥'}</a>`;
       filesListEl.appendChild(item);
     });
   }
