@@ -11,15 +11,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Create folders
+      - name: Find Office files without PDF
+        id: find
         run: |
-          for s in micro pharma oral_patho conserv oral_surgery prostho public_health; do
-            for t in lectures exams; do
-              mkdir -p files/$s/$t
-              [ -f files/$s/$t/_here.txt ] || echo x > files/$s/$t/_here.txt
-            done
+          : > /tmp/todo.txt
+          find files -type f \( -iname '*.pptx' -o -iname '*.ppt' -o -iname '*.docx' -o -iname '*.doc' \) -print0 | while IFS= read -r -d '' f; do
+            [ -f "${f%.*}.pdf" ] || printf '%s\n' "$f" >> /tmp/todo.txt
           done
-      - run: python build.py
+          if [ -s /tmp/todo.txt ]; then echo "need=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Install LibreOffice
+        if: steps.find.outputs.need == 'yes'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-impress libreoffice-writer fonts-crosextra-carlito fonts-crosextra-caladea fonts-liberation fonts-noto-core
+      - name: Convert to PDF
+        if: steps.find.outputs.need == 'yes'
+        run: |
+          while IFS= read -r f; do
+            soffice --headless --convert-to pdf --outdir "$(dirname "$f")" "$f" < /dev/null || true
+          done < /tmp/todo.txt
+      - name: Build list
+        run: python build.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions"
