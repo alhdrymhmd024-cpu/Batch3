@@ -113,7 +113,8 @@ window.FILES_DATA = {
         "ext": "jpg",
         "path": "files/conserv/exams/IMG-20261130-WA0013.jpg"
       }
-    ]
+    ],
+    "recordings": []
   },
   "micro": {
     "lectures": [
@@ -314,7 +315,8 @@ window.FILES_DATA = {
         "ext": "pdf",
         "path": "files/micro/exams/نموذج المايكرو.pdf"
       }
-    ]
+    ],
+    "recordings": []
   },
   "oral_patho": {
     "lectures": [],
@@ -339,7 +341,8 @@ window.FILES_DATA = {
         "ext": "jpg",
         "path": "files/oral_patho/exams/IMG-20261127-WA0009.jpg"
       }
-    ]
+    ],
+    "recordings": []
   },
   "oral_surgery": {
     "lectures": [
@@ -420,7 +423,8 @@ window.FILES_DATA = {
         "ext": "jpg",
         "path": "files/oral_surgery/exams/IMG-20261120-WA0008(1).jpg"
       }
-    ]
+    ],
+    "recordings": []
   },
   "pharma": {
     "lectures": [
@@ -696,7 +700,8 @@ window.FILES_DATA = {
         "ext": "pdf",
         "path": "files/pharma/exams/‎⁨# امتحان الفارما ⁩.pdf"
       }
-    ]
+    ],
+    "recordings": []
   },
   "prostho": {
     "lectures": [
@@ -792,7 +797,8 @@ window.FILES_DATA = {
         "ext": "jpg",
         "path": "files/prostho/exams/IMG-20261116-WA0080.jpg"
       }
-    ]
+    ],
+    "recordings": []
   },
   "public_health": {
     "lectures": [
@@ -802,6 +808,7 @@ window.FILES_DATA = {
         "path": "files/public_health/lectures/الاسنان Public Health 2_٠٧٠٤١٢.pdf"
       }
     ],
-    "exams": []
+    "exams": [],
+    "recordings": []
   }
 };
