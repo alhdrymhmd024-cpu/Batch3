@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عرض الملف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0e9aa7;--primary-dark:#0a6f7a;--deep:#0b5560;--bg:#e9f3f5;--text:#12343b}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--text)}
+.bar{position:sticky;top:0;z-index:10;background:linear-gradient(160deg,#0b5560,#0e9aa7);color:#fff;
+  display:flex;align-items:center;gap:.5rem;padding:.55rem .7rem;box-shadow:0 3px 10px rgba(0,50,60,.3)}
+.bar a,.bar button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;
+  border-radius:50px;padding:.3rem .8rem;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.title{flex:1;font-weight:700;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto}
+.zoom{display:flex;gap:.3rem}
+.zoom button{padding:.3rem .7rem;font-size:1rem;line-height:1}
+#pages{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:.7rem 0 3rem}
+.page{background:#fff;box-shadow:0 2px 10px rgba(0,50,60,.2);position:relative;max-width:100%}
+.page canvas{display:block;width:100%;height:100%}
+.page .n{position:absolute;bottom:6px;left:8px;background:rgba(11,85,96,.75);color:#fff;font-size:.7rem;padding:0 .5rem;border-radius:50px;direction:ltr}
+.msg{text-align:center;padding:3rem 1rem;color:var(--deep);font-weight:600}
+.msg a{color:var(--primary-dark)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="index.html">➡️ رجوع</a>
+  <div class="title" id="title">عرض الملف</div>
+  <div class="zoom"><button id="zout" aria-label="تصغير">−</button><button id="zin" aria-label="تكبير">+</button></div>
+  <a id="dl" href="#" download>📥</a>
+</div>
+<div id="pages"><div class="msg" id="status">جاري تحميل الملف...</div></div>
+
+<script type="module">
+import * as pdfjsLib from './pdf.lib.js';
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.lib.js', location.href).href;
+
+const params = new URLSearchParams(location.search);
+const file = params.get('file') || '';
+const title = params.get('title') || '';
+const pagesEl = document.getElementById('pages');
+const statusEl = document.getElementById('status');
+if (title) { document.getElementById('title').textContent = title; document.title = title; }
+
+// نسمح فقط بملفات PDF داخل مجلد files
+if (!/^files\/.+\.pdf$/i.test(file) || file.includes('..')) {
+  statusEl.textContent = 'رابط الملف غير صحيح.';
+  throw new Error('bad file');
+}
+const dl = document.getElementById('dl'); dl.href = encodeURI(file); dl.setAttribute('download', file.split('/').pop());
+
+let pdf, zoom = 1, items = [], baseRatio = 1.414;
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+const MIN = 0.6, MAX = 3;
+
+function pageWidth() { return Math.min(document.documentElement.clientWidth, 900) * zoom; }
+
+async function renderPage(it) {
+  if (it.rendering || it.done) return;
+  it.rendering = true;
+  try {
+    const page = await pdf.getPage(it.num);
+    const w = pageWidth(), vp0 = page.getViewport({ scale: 1 });
+    const scale = (w / vp0.width) * dpr, vp = page.getViewport({ scale });
+    it.el.style.width = w + 'px'; it.el.style.height = (w * vp0.height / vp0.width) + 'px';
+    it.canvas.width = vp.width; it.canvas.height = vp.height;
+    await page.render({ canvasContext: it.canvas.getContext('2d'), viewport: vp }).promise;
+    it.done = true; it.ratio = vp0.height / vp0.width;
+  } catch (e) { console.error(e); }
+  it.rendering = false;
+}
+function release(it) { if (it.done) { it.canvas.width = 1; it.canvas.height = 1; it.done = false; } }
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { const it = items[en.target.dataset.i]; if (en.isIntersecting) renderPage(it); else release(it); });
+}, { rootMargin: '1200px 0px' });
+
+function layout() {
+  const w = pageWidth();
+  items.forEach(it => { it.el.style.width = w + 'px'; it.el.style.height = (w * (it.ratio || baseRatio)) + 'px'; release(it); });
+  items.forEach(it => { io.unobserve(it.el); io.observe(it.el); });
+}
+
+try {
+  pdf = await pdfjsLib.getDocument({ url: encodeURI(file) }).promise;
+  const first = await pdf.getPage(1); const v = first.getViewport({ scale: 1 }); baseRatio = v.height / v.width;
+  pagesEl.innerHTML = '';
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const el = document.createElement('div'); el.className = 'page'; el.dataset.i = i - 1;
+    const canvas = document.createElement('canvas');
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = i + ' / ' + pdf.numPages;
+    el.append(canvas, n); pagesEl.appendChild(el);
+    items.push({ num: i, el, canvas, ratio: null, done: false, rendering: false });
+  }
+  layout();
+} catch (e) {
+  console.error(e);
+  pagesEl.innerHTML = '<div class="msg">تعذر عرض الملف هنا.<br><a href="' + encodeURI(file) + '" download>حمّله مباشرة 📥</a></div>';
+}
+
+function setZoom(z) { zoom = Math.max(MIN, Math.min(MAX, z)); layout(); }
+document.getElementById('zin').onclick = () => setZoom(zoom + 0.25);
+document.getElementById('zout').onclick = () => setZoom(zoom - 0.25);
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 200); });
+</script>
+</body>
+</html>
