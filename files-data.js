@@ -12,9 +12,19 @@ window.FILES_DATA = {
         "path": "files/conserv/lectures/class1 cavity preparation.pdf"
       },
       {
+        "title": "Class4=5 Direct Composite RestorationNew",
+        "ext": "ppt",
+        "path": "files/conserv/lectures/Class4=5 Direct Composite RestorationNew .ppt"
+      },
+      {
         "title": "Class II amalgam Restoration",
         "ext": "pdf",
         "path": "files/conserv/lectures/Class II amalgam Restoration.pdf"
+      },
+      {
+        "title": "Class III Direct Composite Restoration New (2)",
+        "ext": "ppt",
+        "path": "files/conserv/lectures/Class III Direct Composite Restoration New (2) .ppt"
       },
       {
         "title": "Introduction to Operative Dentistry111",
