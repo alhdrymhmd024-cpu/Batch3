@@ -453,6 +453,11 @@ window.FILES_DATA = {
         "title": "pharmacokinetices dentel- Copy - Copy",
         "ext": "pdf",
         "path": "files/pharma/lectures/pharmacokinetices dentel- Copy - Copy.pdf"
+      },
+      {
+        "title": "prescription  writting",
+        "ext": "pdf",
+        "path": "files/pharma/lectures/prescription  writting.pdf"
       }
     ],
     "exams": [
