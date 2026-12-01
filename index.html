@@ -334,16 +334,13 @@ footer b{color:var(--primary-dark)}
       item.className = 'file-item';
       const rec = currentTab === 'recordings';
       const isPdf = !rec && file.ext === 'pdf' && file.path.startsWith('files/');
-      const isOffice = !rec && /^(pptx?|docx?)$/.test(file.ext) && file.path.startsWith('files/');
       item.innerHTML = `
         <div class="ftype ${rec ? 'rec' : typeClass(file.ext)}">${rec ? '🎥' : esc(file.ext === 'link' ? '🔗' : file.ext.toUpperCase().slice(0, 4))}</div>
         <div class="file-info">
           <h4>${esc(file.title)}</h4>
           <span>${rec ? 'تسجيل محاضرة' : typeLabel(file.ext)}</span>
         </div>
-        ${isOffice
-          ? `<div class="btns"><a href="https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(new URL(file.path, location.href).href)}" target="_blank" rel="noopener" class="download-btn">عرض 👁️</a><a href="${encodeURI(file.path)}" download class="download-btn alt">📥</a></div>`
-          : isPdf
+        ${isPdf
           ? `<div class="btns"><a href="viewer.html?file=${encodeURIComponent(file.path)}&title=${encodeURIComponent(file.title)}" class="download-btn">عرض 👁️</a><a href="${encodeURI(file.path)}" download class="download-btn alt">📥</a></div>`
           : `<a href="${encodeURI(file.path)}" target="_blank" rel="noopener" class="download-btn">${rec ? 'شاهد ▶️' : 'فتح / تحميل 📥'}</a>`}`;
       filesListEl.appendChild(item);
